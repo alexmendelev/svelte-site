@@ -695,9 +695,9 @@ window.SITE_DATA = {
       "file": "my-journey.html",
       "navLabel": "My Journey",
       "menuLabel": "My Journey",
-      "heroKicker": "A creative path from mathematics and technology to making art.",
-      "heroTitle": "My Journey",
-      "summary": "After years of balancing logic and creativity, I returned to art through workshops. Today my focus is on creating original artwork and commissions, especially through Gelli Plate printing and collage.",
+      "heroKicker": "Meet Sveta Mendelev — an Israel-based visual artist.",
+      "heroTitle": "About the Artist — Sveta Mendelev",
+      "summary": "I am an Israel-based visual artist creating original mixed-media collages, monoprints and fine-liner drawings on paper. My practice combines printed textures, layered composition and expressive color. I also create commissioned artworks and have exhibited my work.",
       "folderLabel": "MyJourney",
       "panels": [
         {
@@ -730,13 +730,13 @@ window.SITE_DATA = {
       "file": "shop.html",
       "navLabel": "Collect Art",
       "menuLabel": "Collect Art",
-      "heroKicker": "Something new is taking shape.",
+      "heroKicker": "Original works on paper, created by hand.",
       "heroTitle": "Collect Art",
-      "summary": "A collection of original artworks to explore and collect is on its way. This page is under construction — please check back soon.",
+      "summary": "Explore original collages, monoprints and drawings. Select a work to see its photographs, details and availability. Online checkout is not available yet.",
       "panels": [],
       "sections": [],
-      "cardSummary": "Explore original artwork and one-of-a-kind pieces to bring color, character, and warmth into your space. Collect Art is coming soon.",
-      "cardMeta": "Coming soon"
+      "cardSummary": "Browse original mixed-media collages, monoprints and drawings on paper.",
+      "cardMeta": "Browse original works"
     }
   }
 };

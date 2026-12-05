@@ -146,7 +146,8 @@ const getLocalizedPage = (key = pageKey, lang = currentLanguage) => {
       files: files.map((item) => ({
         id: item.id, path: item.image, title: item.title,
         size: item.size, priceUSD: item.priceUSD,
-        technique: item.technique, caption: item.caption, status: item.status
+        technique: item.technique, caption: item.caption, status: item.status,
+        detailImage: item.detailImage || "", mockupImage: item.mockupImage || ""
       }))
     }));
     page.summary = getStaticText("galleryShop.catalogSummary", "Explore original artwork available to collect.", lang);
@@ -752,7 +753,8 @@ const applyHomeStaticTranslations = () => {
   const cta = document.querySelector("#home-cta");
   if (cta) {
     cta.textContent = getStaticText("home.ctaLabel", "Send a WhatsApp message");
-    cta.href = getWhatsAppUrl(getStaticText("home.ctaMessage", "Hello, I am interested in more details about your services."));
+    cta.href = getPageHref("shop.html");
+    cta.removeAttribute("target");
   }
 };
 
@@ -876,7 +878,12 @@ const artworkInfo = (section, file) => {
     technique: record.technique || record.description || "",
     description: record.description || "",
     caption: typeof record.caption === "string" ? record.caption.trim() : "",
-    status: status === "sold" ? "sold" : "available"
+    status: status === "sold" ? "sold" : "available",
+    photos: [
+      { key: "full", src: section.basePath + "/" + path, label: galleryShopText("fullImage", "Full artwork") },
+      ...(record.detailImage ? [{ key: "detail", src: section.basePath + "/" + record.detailImage, label: galleryShopText("detailImage", "Close-up") }] : []),
+      ...(record.mockupImage ? [{ key: "mockup", src: section.basePath + "/" + record.mockupImage, label: galleryShopText("mockupImage", "In a room") }] : [])
+    ]
   };
 };
 const artworkStatusLabel = (status) =>
@@ -889,13 +896,42 @@ const renderGalleryShop = (root, section) => {
   const list = document.createElement("div");
   list.className = "artwork-list";
 
-  const makeDetails = (item) => {
+  const makeDetails = (item, previewImage) => {
     const details = document.createElement("div");
     details.className = "artwork-feature__details";
 
     const heading = document.createElement("h3");
     heading.textContent = item.title;
     details.append(heading);
+
+    // Each artwork may have a full photograph, a close-up and an interior mockup.
+    // Missing optional files are omitted, not presented as broken images.
+    const gallery = document.createElement("div");
+    gallery.className = "artwork-photo-gallery";
+    gallery.setAttribute("aria-label", galleryShopText("galleryImages", "Artwork photographs"));
+    const choices = [];
+    item.photos.forEach((photo, photoIndex) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "artwork-photo-choice";
+      btn.setAttribute("aria-label", photo.label);
+      btn.setAttribute("aria-pressed", String(photoIndex === 0));
+      const thumb = document.createElement("img");
+      thumb.src = encodeURI(photo.src);
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      const label = document.createElement("span");
+      label.textContent = photo.label;
+      btn.append(thumb, label);
+      btn.addEventListener("click", () => {
+        previewImage.src = encodeURI(photo.src);
+        previewImage.alt = item.title + " — " + photo.label;
+        choices.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+      gallery.append(btn);
+      choices.push(btn);
+    });
+    details.append(gallery);
 
     if (item.caption) {
       const caption = document.createElement("p");
@@ -951,7 +987,7 @@ const renderGalleryShop = (root, section) => {
       // Keep the active details in the DOM while they remain selected.
       // Rebuilding a focused Collect button steals keyboard focus.
       if (selected && detail.hidden && !imagesOnly) {
-        detail.replaceChildren(makeDetails(items[i]));
+        detail.replaceChildren(makeDetails(items[i], rows[i].previewImage));
         detail.hidden = false;
       } else if (!selected && !detail.hidden) {
         detail.hidden = true;
@@ -989,7 +1025,7 @@ const renderGalleryShop = (root, section) => {
     detail.className = "artwork-row__detail";
     detail.hidden = true;
     row.append(selectButton, detail);
-    rows.push({ row, button: selectButton, detail });
+    rows.push({ row, button: selectButton, detail, previewImage: image });
     list.append(row);
   });
 

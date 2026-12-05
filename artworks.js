@@ -9,6 +9,8 @@ window.ARTWORKS = [
     "priceUSD": 300,
     "technique": "Original mixed-media collage on paper",
     "image": "NightThoughts.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": false,
     "caption": ""
@@ -21,6 +23,8 @@ window.ARTWORKS = [
     "priceUSD": 120,
     "technique": "Hand-embellished monoprint",
     "image": "LasyAfternoon_p.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": false,
     "caption": ""
@@ -33,6 +37,8 @@ window.ARTWORKS = [
     "priceUSD": null,
     "technique": "Fineliner on paper",
     "image": "TheWolf.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "sold",
     "display": true,
     "caption": ""
@@ -45,6 +51,8 @@ window.ARTWORKS = [
     "priceUSD": 200,
     "technique": "Fineliner, ink, and gold accents on paper",
     "image": "ACityInside.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -57,6 +65,8 @@ window.ARTWORKS = [
     "priceUSD": 200,
     "technique": "Fineliner on paper",
     "image": "BlackBeauty.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -69,6 +79,8 @@ window.ARTWORKS = [
     "priceUSD": 120,
     "technique": "Fineliner on paper",
     "image": "WiseOwl.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -81,6 +93,8 @@ window.ARTWORKS = [
     "priceUSD": 120,
     "technique": "Fineliner on black paper",
     "image": "TheFish_b.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -93,6 +107,8 @@ window.ARTWORKS = [
     "priceUSD": 100,
     "technique": "Fineliner on paper",
     "image": "Hamsa1.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -105,6 +121,8 @@ window.ARTWORKS = [
     "priceUSD": 250,
     "technique": "Watercolor and fineliner on paper",
     "image": "TheEarthAndTheSky.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -117,6 +135,8 @@ window.ARTWORKS = [
     "priceUSD": 100,
     "technique": "Fineliner on paper",
     "image": "InternalJunction.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -129,6 +149,8 @@ window.ARTWORKS = [
     "priceUSD": 120,
     "technique": "Fineliner on paper",
     "image": "ThreeBirds.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -141,6 +163,8 @@ window.ARTWORKS = [
     "priceUSD": 120,
     "technique": "Fineliner on paper",
     "image": "ThreeFish.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -153,6 +177,8 @@ window.ARTWORKS = [
     "priceUSD": 120,
     "technique": "Fineliner on paper",
     "image": "Basketware1.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -165,6 +191,8 @@ window.ARTWORKS = [
     "priceUSD": 120,
     "technique": "Fineliner on paper",
     "image": "Basketware2_g.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": false,
     "caption": ""
@@ -177,6 +205,8 @@ window.ARTWORKS = [
     "priceUSD": 120,
     "technique": "Fineliner on grey paper",
     "image": "SmoothFlow_g.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -189,6 +219,8 @@ window.ARTWORKS = [
     "priceUSD": 200,
     "technique": "Fineliner and color pencils on paper",
     "image": "AfricanMotive.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -201,6 +233,8 @@ window.ARTWORKS = [
     "priceUSD": 200,
     "technique": "Fineliner and color pencils on paper",
     "image": "MeAndMyCat.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -213,6 +247,8 @@ window.ARTWORKS = [
     "priceUSD": 400,
     "technique": "Fineliner and color pencils on paper",
     "image": "GeometryOfThoughts.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -225,6 +261,8 @@ window.ARTWORKS = [
     "priceUSD": 250,
     "technique": "Fineliner, ink, and gold accents on paper",
     "image": "PierrotWithTwoCats.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -237,6 +275,8 @@ window.ARTWORKS = [
     "priceUSD": 150,
     "technique": "Fineliner on paper",
     "image": "MyDearHedgehog.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -249,6 +289,8 @@ window.ARTWORKS = [
     "priceUSD": 130,
     "technique": "Fineliner and color pencils on paper",
     "image": "LookingInward.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": false,
     "caption": ""
@@ -261,6 +303,8 @@ window.ARTWORKS = [
     "priceUSD": 130,
     "technique": "Fineliner and color pencils on paper",
     "image": "Moods.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": false,
     "caption": ""
@@ -273,6 +317,8 @@ window.ARTWORKS = [
     "priceUSD": 200,
     "technique": "Fineliner and color pencils on paper",
     "image": "UkrainianCat.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": false,
     "caption": ""
@@ -285,6 +331,8 @@ window.ARTWORKS = [
     "priceUSD": 130,
     "technique": "Fineliner and color pencils on paper",
     "image": "TwoDogs.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": false,
     "caption": ""
@@ -297,6 +345,8 @@ window.ARTWORKS = [
     "priceUSD": 130,
     "technique": "Fineliner and color pencils on paper",
     "image": "TwoCats.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": false,
     "caption": ""
@@ -309,6 +359,8 @@ window.ARTWORKS = [
     "priceUSD": 130,
     "technique": "Fineliner and color pencils on paper",
     "image": "ExoticBird.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": false,
     "caption": ""
@@ -321,6 +373,8 @@ window.ARTWORKS = [
     "priceUSD": 200,
     "technique": "Fineliner and color pencils on paper",
     "image": "PinkCat.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -333,6 +387,8 @@ window.ARTWORKS = [
     "priceUSD": 100,
     "technique": "Acrylic and fineliner on paper",
     "image": "TeddyBear1.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": false,
     "caption": ""
@@ -345,6 +401,8 @@ window.ARTWORKS = [
     "priceUSD": 100,
     "technique": "Fineliner on black paper",
     "image": "Dandelions_b.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -357,6 +415,8 @@ window.ARTWORKS = [
     "priceUSD": 300,
     "technique": "Watercolor and fineliner on paper",
     "image": "SunnyDay.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -369,6 +429,8 @@ window.ARTWORKS = [
     "priceUSD": 300,
     "technique": "Watercolor and fineliner on paper",
     "image": "TwilightTime.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -381,6 +443,8 @@ window.ARTWORKS = [
     "priceUSD": 200,
     "technique": "Watercolor and fineliner on paper",
     "image": "Vertigo.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -393,6 +457,8 @@ window.ARTWORKS = [
     "priceUSD": 300,
     "technique": "Watercolor and fineliner on paper",
     "image": "TwoWomen.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""
@@ -405,6 +471,8 @@ window.ARTWORKS = [
     "priceUSD": 150,
     "technique": "Watercolor and fineliner on paper",
     "image": "SadFish.webp",
+    "detailImage": "",
+    "mockupImage": "",
     "status": "available",
     "display": true,
     "caption": ""

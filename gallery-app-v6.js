@@ -254,7 +254,11 @@ const updateDocumentMetadata = () => {
     return;
   }
 
-  document.title = `${page.menuLabel} | ${getStaticText("brandName", "Sveta Mendelev")}`;
+  document.title = pageKey === "my-journey"
+    ? getStaticText("artistSeoTitle", "About Sveta Mendelev | Visual Artist in Israel")
+    : pageKey === "shop"
+      ? getStaticText("shopSeoTitle", "Original Art & Mixed-Media Collages | Sveta Mendelev")
+      : `${page.menuLabel} | ${getStaticText("brandName", "Sveta Mendelev")}`;
   if (metaDescription) {
     metaDescription.setAttribute("content", page.summary);
   }

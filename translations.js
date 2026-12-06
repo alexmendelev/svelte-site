@@ -134,6 +134,13 @@ window.SITE_TRANSLATIONS = {
         "catalogSummary": "Explore original mixed-media collages and black-and-gold graphics. Select an artwork to view its images and details.",
         "catalogCardSummary": "Original mixed-media collages and black-and-gold graphic works on paper.",
         "catalogMeta": "Browse the collection"
+      },
+      "archive": {
+        "monochrome": "Monochrome Magic",
+        "colorful": "Colorful Dreams",
+        "watercolor": "Watercolor Fantasy",
+        "gelli": "Gelli Prints",
+        "summary": "Explore earlier drawings, watercolors and graphic artworks, with original titles, sizes, prices and techniques."
       }
     },
     "ru": {
@@ -264,6 +271,13 @@ window.SITE_TRANSLATIONS = {
         "catalogSummary": "Оригинальные коллажи mixed-media и чёрно-золотая графика. Выберите работу, чтобы посмотреть фото и подробности.",
         "catalogCardSummary": "Авторские коллажи и графические работы с золотыми акцентами.",
         "catalogMeta": "Смотреть работы"
+      },
+      "archive": {
+        "monochrome": "Монохромная графика",
+        "colorful": "Цветная графика",
+        "watercolor": "Акварель",
+        "gelli": "Гелевые монотипии",
+        "summary": "Более ранние графические работы и акварели: названия, размеры, цены и техники из каталога."
       }
     },
     "he": {
@@ -394,6 +408,13 @@ window.SITE_TRANSLATIONS = {
         "catalogSummary": "קולאז׳ים מקוריים במדיה מעורבת ויצירות גרפיות בשחור וזהב. בחרו יצירה לתמונות ולפרטים.",
         "catalogCardSummary": "קולאז׳ים מקוריים ויצירות גרפיות בשחור וזהב על נייר.",
         "catalogMeta": "לצפייה ביצירות"
+      },
+      "archive": {
+        "monochrome": "אמנות מונוכרומטית",
+        "colorful": "עבודות צבעוניות",
+        "watercolor": "אקוורל",
+        "gelli": "הדפסי ג'לי",
+        "summary": "יצירות מוקדמות ברישום ובצבעי מים, עם שמות, מידות, מחירים וטכניקות מהקטלוג."
       }
     }
   },

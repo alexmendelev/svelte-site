@@ -33,11 +33,11 @@ window.SITE_TRANSLATIONS = {
         "emptyCollection": "This collection is resting between new works."
       },
       "home": {
-        "documentTitle": "Sveta Mendelev | Mixed-Media & Collage Artist in Israel",
-        "metaDescription": "Sveta Mendelev is an Israel-based visual artist creating original mixed-media collages, monoprints and fine-liner drawings on paper. Explore available artworks.",
+        "documentTitle": "Sveta Mendelev | Contemporary Collage & Graphic Art",
+        "metaDescription": "Original mixed-media collages and black-and-gold fine-liner graphics by Sveta Mendelev, an Israel-based visual artist.",
         "heroEyebrow": "Original mixed-media art on paper.",
         "heroTitle": "Sveta Mendelev",
-        "lead": "Discover original mixed-media collages, monoprints and fine-liner drawings on paper by Israel-based visual artist Sveta Mendelev.",
+        "lead": "Original mixed-media collages and black-and-gold graphic art on paper by Israel-based artist Sveta Mendelev.",
         "ctaLabel": "Explore Original Art",
         "ctaMessage": "Hello, I am interested in more details about your services.",
         "sectionEyebrow": "Original works on paper",
@@ -105,7 +105,7 @@ window.SITE_TRANSLATIONS = {
         "mailBody": "Hello, I am interested in more details about your services.",
         "whatsappMessage": "Hello, I am interested in more details about your services."
       },
-      "brandTagline": "Art · Original Works · Workshops",
+      "brandTagline": "Contemporary Collage & Graphic Art",
       "cart": {
         "title": "Your Cart",
         "empty": "Your cart is empty.",
@@ -114,6 +114,13 @@ window.SITE_TRANSLATIONS = {
         "remove": "Remove"
       },
       "galleryShop": {
+        "collageSection": "Mixed-Media Collages",
+        "goldSection": "Black & Gold Graphics",
+        "fullImage": "Full artwork",
+        "detailImage": "Close-up",
+        "mockupImage": "Interior mockup",
+        "unavailable": "Unavailable",
+        "galleryImages": "Artwork photographs",
         "size": "Size",
         "price": "Price",
         "description": "Description",
@@ -156,11 +163,11 @@ window.SITE_TRANSLATIONS = {
         "emptyCollection": "В этой коллекции скоро появятся новые работы."
       },
       "home": {
-        "documentTitle": "Sveta Mendelev | Художница, коллажи и авторская графика",
-        "metaDescription": "Света Менделев — художница из Израиля. Авторские коллажи mixed-media, монотипия и графика линером на бумаге.",
+        "documentTitle": "Sveta Mendelev | Современный коллаж и графика",
+        "metaDescription": "Оригинальные коллажи mixed-media и чёрно-золотая графика художницы Светы Менделев, Израиль.",
         "heroEyebrow": "Авторские коллажи и графика на бумаге.",
         "heroTitle": "Sveta Mendelev",
-        "lead": "Оригинальные коллажи mixed-media, монотипия и графика на бумаге. Работы художницы Светы Менделев, Израиль.",
+        "lead": "Авторские коллажи mixed-media и чёрно-золотая графика на бумаге. Художница Света Менделев, Израиль.",
         "ctaLabel": "Смотреть работы",
         "ctaMessage": "Здравствуйте, мне хотелось бы узнать подробнее о ваших услугах.",
         "sectionEyebrow": "Авторские работы на бумаге",
@@ -228,7 +235,7 @@ window.SITE_TRANSLATIONS = {
         "mailBody": "Здравствуйте, мне хотелось бы узнать подробнее о ваших услугах.",
         "whatsappMessage": "Здравствуйте, мне хотелось бы узнать подробнее о ваших услугах."
       },
-      "brandTagline": "Искусство · Авторские работы · Мастер-классы",
+      "brandTagline": "Коллаж и авторская графика",
       "cart": {
         "title": "Корзина",
         "empty": "Ваша корзина пуста.",
@@ -237,6 +244,13 @@ window.SITE_TRANSLATIONS = {
         "remove": "Удалить"
       },
       "galleryShop": {
+        "collageSection": "Коллажи mixed-media",
+        "goldSection": "Чёрно-золотая графика",
+        "fullImage": "Работа целиком",
+        "detailImage": "Фрагмент",
+        "mockupImage": "В интерьере",
+        "unavailable": "Недоступно",
+        "galleryImages": "Artwork photographs",
         "size": "Размер",
         "price": "Цена",
         "description": "Описание",
@@ -279,11 +293,11 @@ window.SITE_TRANSLATIONS = {
         "emptyCollection": "האוסף הזה נח בין יצירות חדשות."
       },
       "home": {
-        "documentTitle": "Sveta Mendelev | אמנית קולאז׳ ומדיה מעורבת בישראל",
-        "metaDescription": "סבטה מנדלב היא אמנית בישראל היוצרת קולאז׳ים מקוריים, מונופרינטים ורישומים על נייר.",
+        "documentTitle": "Sveta Mendelev | קולאז׳ ואמנות גרפית עכשווית",
+        "metaDescription": "קולאז׳ים מקוריים במדיה מעורבת ויצירות גרפיות בשחור וזהב מאת האמנית סבטה מנדלב בישראל.",
         "heroEyebrow": "אמנות מקורית על נייר.",
         "heroTitle": "Sveta Mendelev",
-        "lead": "קולאז׳ים מקוריים בטכניקה מעורבת, מונופרינטים ורישומים על נייר מאת האמנית סבטה מנדלב.",
+        "lead": "קולאז׳ים מקוריים במדיה מעורבת ואמנות גרפית בשחור וזהב על נייר מאת סבטה מנדלב.",
         "ctaLabel": "לצפייה ביצירות",
         "ctaMessage": "שלום, אני מעוניין/ת לקבל פרטים נוספים על השירותים שלך.",
         "sectionEyebrow": "אמנות מקורית על נייר",
@@ -351,7 +365,7 @@ window.SITE_TRANSLATIONS = {
         "mailBody": "שלום, אני מעוניין/ת לקבל פרטים נוספים על השירותים שלך.",
         "whatsappMessage": "שלום, אני מעוניין/ת לקבל פרטים נוספים על השירותים שלך."
       },
-      "brandTagline": "אמנות · יצירות מקוריות · סדנאות",
+      "brandTagline": "קולאז׳ ואמנות גרפית",
       "cart": {
         "title": "הסל שלי",
         "empty": "הסל שלך ריק.",
@@ -360,6 +374,13 @@ window.SITE_TRANSLATIONS = {
         "remove": "הסרה"
       },
       "galleryShop": {
+        "collageSection": "קולאז׳ים במדיה מעורבת",
+        "goldSection": "גרפיקה בשחור וזהב",
+        "fullImage": "היצירה המלאה",
+        "detailImage": "צילום תקריב",
+        "mockupImage": "הדמיה בחלל",
+        "unavailable": "לא זמין",
+        "galleryImages": "Artwork photographs",
         "size": "גודל",
         "price": "מחיר",
         "description": "תיאור",

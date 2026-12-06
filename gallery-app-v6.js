@@ -806,6 +806,15 @@ const applyDetailTemplateTranslations = () => {
   setText("#page-panels-title", panelCopy.title || "");
 };
 
+const applyCommissionTranslations = () => {
+  if (pageKey === "my-journey") {
+    setText("#commission-cta", getStaticText("commission.cta", "Discuss a commission"));
+  }
+  if (pageKey === "contact-me") {
+    setText("#commission-contact-note", getStaticText("commission.contactNote", ""));
+  }
+};
+
 const applyContactStaticTranslations = () => {
   if (pageKey !== "contact-me") {
     return;
@@ -1297,6 +1306,7 @@ const applyLanguage = () => {
   }
   if (pageKey === "cart") applyCartPage();
 
+  applyCommissionTranslations();
   syncInternalLanguageLinks();
 };
 

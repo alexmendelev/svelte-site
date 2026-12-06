@@ -132,13 +132,14 @@ const getLocalizedPage = (key = pageKey, lang = currentLanguage) => {
   if (key === "shop" && window.ARTWORKS_READY === true && Array.isArray(window.ARTWORKS)) {
     const grouped = new Map();
     window.ARTWORKS.filter((item) =>
-      item && item.display === true && typeof item.image === "string" && item.image.toLowerCase().endsWith(".webp")
+      item && item.display === true && ["Collage", "A Touch Of Gold"].includes(item.category) && typeof item.image === "string" && item.image.toLowerCase().endsWith(".webp")
     ).forEach((item) => {
-      const category = item.category || "Other Art";
+      const category = item.category === "Collage" ? getStaticText("galleryShop.collageSection", "Mixed-Media Collages", lang) : getStaticText("galleryShop.goldSection", "Black & Gold Graphics", lang);
       if (!grouped.has(category)) grouped.set(category, []);
       grouped.get(category).push(item);
     });
-    page.sections = Array.from(grouped, ([category, files], index) => ({
+    page.sections = [getStaticText("galleryShop.collageSection", "Mixed-Media Collages", lang), getStaticText("galleryShop.goldSection", "Black & Gold Graphics", lang)].filter((category) => grouped.has(category)).map((category, index) => ({
+      files: grouped.get(category),
       id: "category-" + (index + 1),
       title: category,
       note: "",
@@ -882,7 +883,7 @@ const artworkInfo = (section, file) => {
     technique: record.technique || record.description || "",
     description: record.description || "",
     caption: typeof record.caption === "string" ? record.caption.trim() : "",
-    status: status === "sold" ? "sold" : "available",
+    status: ["available", "sold", "unavailable"].includes(status) ? status : "unavailable",
     photos: [
       { key: "full", src: section.basePath + "/" + path, label: galleryShopText("fullImage", "Full artwork") },
       ...(record.detailImage ? [{ key: "detail", src: section.basePath + "/" + record.detailImage, label: galleryShopText("detailImage", "Close-up") }] : []),
@@ -891,7 +892,7 @@ const artworkInfo = (section, file) => {
   };
 };
 const artworkStatusLabel = (status) =>
-  galleryShopText(status === "sold" ? "sold" : "available", status === "sold" ? "SOLD" : "Available");
+  galleryShopText(status === "sold" ? "sold" : status === "unavailable" ? "unavailable" : "available", status === "sold" ? "SOLD" : status === "unavailable" ? "Unavailable" : "Available");
 const renderGalleryShop = (root, section) => {
   const imagesOnly = pageKey === "master-classes";
   if (imagesOnly) root.classList.add("gallery-shop--images-only");
@@ -900,19 +901,11 @@ const renderGalleryShop = (root, section) => {
   const list = document.createElement("div");
   list.className = "artwork-list";
 
-  const makeDetails = (item, previewImage) => {
-    const details = document.createElement("div");
-    details.className = "artwork-feature__details";
-
-    const heading = document.createElement("h3");
-    heading.textContent = item.title;
-    details.append(heading);
-
-    // Each artwork may have a full photograph, a close-up and an interior mockup.
-    // Missing optional files are omitted, not presented as broken images.
-    const gallery = document.createElement("div");
-    gallery.className = "artwork-photo-gallery";
-    gallery.setAttribute("aria-label", galleryShopText("galleryImages", "Artwork photographs"));
+  const makePhotoGallery = (item, previewImage) => {
+    const container = document.createElement("div");
+    container.className = "artwork-photo-gallery";
+    container.setAttribute("aria-label", galleryShopText("galleryImages", "Artwork photographs"));
+    const gallery = container;
     const choices = [];
     item.photos.forEach((photo, photoIndex) => {
       const btn = document.createElement("button");
@@ -935,7 +928,18 @@ const renderGalleryShop = (root, section) => {
       gallery.append(btn);
       choices.push(btn);
     });
-    details.append(gallery);
+    return gallery;
+
+  };
+
+  const makeDetails = (item) => {
+    const details = document.createElement("div");
+    details.className = "artwork-feature__details";
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.title;
+    details.append(heading);
+
 
     if (item.caption) {
       const caption = document.createElement("p");
@@ -964,7 +968,7 @@ const renderGalleryShop = (root, section) => {
     collect.type = "button";
     collect.className = "artwork-collect";
     const updateCollect = () => {
-      const sold = item.status === "sold";
+      const sold = item.status !== "available";
       const added = window.SVETA_CART.getItems().some((entry) => entry.id === item.id);
       collect.textContent = sold
         ? galleryShopText("sold", "SOLD")
@@ -973,7 +977,7 @@ const renderGalleryShop = (root, section) => {
     };
     updateCollect();
     collect.addEventListener("click", () => {
-      if (item.status !== "sold") {
+      if (item.status === "available") {
         window.SVETA_CART.addItem(item);
         updateCollect();
       }
@@ -983,7 +987,8 @@ const renderGalleryShop = (root, section) => {
   };
 
   const selectArtwork = (index) => {
-    rows.forEach(({ row, button, detail }, i) => {
+    rows.forEach(({ row, button, detail, photoGallery }, i) => {
+      photoGallery.hidden = i !== index;
       const selected = i === index;
       row.classList.toggle("is-selected", selected);
       button.setAttribute("aria-expanded", String(selected));
@@ -991,7 +996,7 @@ const renderGalleryShop = (root, section) => {
       // Keep the active details in the DOM while they remain selected.
       // Rebuilding a focused Collect button steals keyboard focus.
       if (selected && detail.hidden && !imagesOnly) {
-        detail.replaceChildren(makeDetails(items[i], rows[i].previewImage));
+        detail.replaceChildren(makeDetails(items[i]));
         detail.hidden = false;
       } else if (!selected && !detail.hidden) {
         detail.hidden = true;
@@ -1028,8 +1033,10 @@ const renderGalleryShop = (root, section) => {
     const detail = document.createElement("div");
     detail.className = "artwork-row__detail";
     detail.hidden = true;
-    row.append(selectButton, detail);
-    rows.push({ row, button: selectButton, detail, previewImage: image });
+    const photoGallery = makePhotoGallery(item, image);
+    photoGallery.hidden = true;
+    row.append(selectButton, photoGallery, detail);
+    rows.push({ row, button: selectButton, detail, previewImage: image, photoGallery });
     list.append(row);
   });
 
@@ -1041,7 +1048,7 @@ const renderGalleryShop = (root, section) => {
       : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
     if (!delta) return;
     const activeRow = event.target.closest(".artwork-row");
-    if (!activeRow || !list.contains(activeRow)) return;
+    if (!activeRow || !list.contains(activeRow) || event.target.closest(".artwork-photo-gallery")) return;
     const index = rows.findIndex(({ row }) => row === activeRow);
     if (index < 0) return;
     event.preventDefault();

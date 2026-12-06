@@ -110,7 +110,7 @@ window.SITE_TRANSLATIONS = {
         "title": "Your Cart",
         "empty": "Your cart is empty.",
         "emptyDetails": "When artworks become available to collect, you’ll be able to keep your selections here.",
-        "summary": "Your selected artworks will appear here. Online checkout is not available yet.",
+        "summary": "Your selected artworks will appear here. Online checkout is not available yet. All artworks are delivered unframed.",
         "remove": "Remove"
       },
       "galleryShop": {
@@ -133,7 +133,8 @@ window.SITE_TRANSLATIONS = {
         "technique": "Technique",
         "catalogSummary": "Explore original mixed-media collages and black-and-gold graphics. Select an artwork to view its images and details.",
         "catalogCardSummary": "Original mixed-media collages and black-and-gold graphic works on paper.",
-        "catalogMeta": "Browse the collection"
+        "catalogMeta": "Browse the collection",
+        "unframed": "All artworks are delivered unframed."
       },
       "archive": {
         "monochrome": "Monochrome Magic",
@@ -251,7 +252,7 @@ window.SITE_TRANSLATIONS = {
         "title": "Корзина",
         "empty": "Ваша корзина пуста.",
         "emptyDetails": "Когда работы станут доступны для приобретения, выбранные произведения будут отображаться здесь.",
-        "summary": "Здесь будут показаны выбранные вами произведения. Онлайн-оплата пока недоступна.",
+        "summary": "Здесь будут показаны выбранные вами произведения. Онлайн-оплата пока недоступна. Все произведения доставляются без рам.",
         "remove": "Удалить"
       },
       "galleryShop": {
@@ -274,7 +275,8 @@ window.SITE_TRANSLATIONS = {
         "technique": "Техника",
         "catalogSummary": "Оригинальные коллажи mixed-media и чёрно-золотая графика. Выберите работу, чтобы посмотреть фото и подробности.",
         "catalogCardSummary": "Авторские коллажи и графические работы с золотыми акцентами.",
-        "catalogMeta": "Смотреть работы"
+        "catalogMeta": "Смотреть работы",
+        "unframed": "Все работы доставляются без рам."
       },
       "archive": {
         "monochrome": "Монохромная графика",
@@ -392,7 +394,7 @@ window.SITE_TRANSLATIONS = {
         "title": "הסל שלי",
         "empty": "הסל שלך ריק.",
         "emptyDetails": "כאשר יצירות יהיו זמינות לרכישה, יהיה אפשר לשמור כאן את הבחירות שלך.",
-        "summary": "היצירות שבחרת יופיעו כאן. עדיין אין אפשרות לתשלום מקוון.",
+        "summary": "היצירות שבחרת יופיעו כאן. עדיין אין אפשרות לתשלום מקוון. כל היצירות נשלחות ללא מסגרת.",
         "remove": "הסרה"
       },
       "galleryShop": {
@@ -415,7 +417,8 @@ window.SITE_TRANSLATIONS = {
         "technique": "טכניקה",
         "catalogSummary": "קולאז׳ים מקוריים במדיה מעורבת ויצירות גרפיות בשחור וזהב. בחרו יצירה לתמונות ולפרטים.",
         "catalogCardSummary": "קולאז׳ים מקוריים ויצירות גרפיות בשחור וזהב על נייר.",
-        "catalogMeta": "לצפייה ביצירות"
+        "catalogMeta": "לצפייה ביצירות",
+        "unframed": "כל היצירות נשלחות ללא מסגרת."
       },
       "archive": {
         "monochrome": "אמנות מונוכרומטית",

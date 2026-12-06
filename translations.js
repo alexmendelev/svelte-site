@@ -131,8 +131,8 @@ window.SITE_TRANSLATIONS = {
         "available": "Available",
         "sold": "SOLD",
         "technique": "Technique",
-        "catalogSummary": "Explore original artworks, from playful drawings to watercolor and fine-line compositions. Select any piece to see its details and collect it.",
-        "catalogCardSummary": "Explore and collect original artworks, including colorful characters, monochrome drawings, touches of gold, and watercolors.",
+        "catalogSummary": "Explore original mixed-media collages and black-and-gold graphics. Select an artwork to view its images and details.",
+        "catalogCardSummary": "Original mixed-media collages and black-and-gold graphic works on paper.",
         "catalogMeta": "Browse the collection"
       }
     },
@@ -261,8 +261,8 @@ window.SITE_TRANSLATIONS = {
         "available": "Доступна",
         "sold": "ПРОДАНО",
         "technique": "Техника",
-        "catalogSummary": "Оригинальные работы: от графических рисунков до акварели и ярких композиций. Выберите работу, чтобы посмотреть подробности и добавить её в корзину.",
-        "catalogCardSummary": "Выбирайте авторские работы: цветная графика, чёрно-белые рисунки, золотые акценты и акварель.",
+        "catalogSummary": "Оригинальные коллажи mixed-media и чёрно-золотая графика. Выберите работу, чтобы посмотреть фото и подробности.",
+        "catalogCardSummary": "Авторские коллажи и графические работы с золотыми акцентами.",
         "catalogMeta": "Смотреть работы"
       }
     },
@@ -391,8 +391,8 @@ window.SITE_TRANSLATIONS = {
         "available": "זמין",
         "sold": "נמכר",
         "technique": "טכניקה",
-        "catalogSummary": "מבחר יצירות מקוריות, מרישומים מלאי אופי ועד צבעי מים ועבודות קוויות. בחרו יצירה לפרטים ולהוספה לסל.",
-        "catalogCardSummary": "גלו יצירות מקוריות: דמויות צבעוניות, רישומים בשחור-לבן, נגיעות זהב וצבעי מים.",
+        "catalogSummary": "קולאז׳ים מקוריים במדיה מעורבת ויצירות גרפיות בשחור וזהב. בחרו יצירה לתמונות ולפרטים.",
+        "catalogCardSummary": "קולאז׳ים מקוריים ויצירות גרפיות בשחור וזהב על נייר.",
         "catalogMeta": "לצפייה ביצירות"
       }
     }

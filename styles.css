@@ -1495,3 +1495,15 @@ body[data-lang="he"] .artwork-row.is-selected {
 .artwork-photo-choice[aria-pressed="true"] { border-color: var(--rust); outline: 1px solid var(--rust); }
 .artwork-photo-choice:hover, .artwork-photo-choice:focus-visible { background: var(--sky); }
 @media (max-width: 520px) { .artwork-photo-choice { width: 88px; } }
+
+/* The image viewer and three photo selectors share the left gallery column. */
+.artwork-photo-gallery[hidden] { display: none !important; }
+.artwork-row.is-selected { grid-template-rows: auto auto; align-items: start; }
+.artwork-row.is-selected > .artwork-row__select { grid-column: 1; grid-row: 1; }
+.artwork-row.is-selected > .artwork-photo-gallery { grid-column: 1; grid-row: 2; align-self: start; margin-top: -12px; }
+.artwork-row.is-selected > .artwork-row__detail { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 520px) {
+  .artwork-row.is-selected > .artwork-row__select { grid-column: 1; grid-row: 1; }
+  .artwork-row.is-selected > .artwork-photo-gallery { grid-column: 1; grid-row: 2; margin-top: 0; }
+  .artwork-row.is-selected > .artwork-row__detail { grid-column: 1; grid-row: 3; }
+}

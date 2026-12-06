@@ -1,6 +1,7 @@
 window.SITE_DATA = {
   "pageOrder": [
     "shop",
+    "original-art",
     "master-classes",
     "my-journey",
     "contact-me"
@@ -419,298 +420,40 @@ window.SITE_DATA = {
       "menuLabel": "Paintings Archive",
       "heroKicker": "Original pieces shaped by texture, rhythm, color, and stillness.",
       "heroTitle": "Paintings Archive",
-      "summary": "Explore a selection of past original works, from doodle art and watercolor to geometric compositions. This archive preserves the creative journey behind the studio.",
+      "summary": "Earlier drawings, watercolors and fine-liner artworks, with original titles and catalog details. Browse past work beyond the two current collections.",
       "folderLabel": "OriginalArt",
-      "heroArtwork": [
-        {
-          "src": "assets/library/OriginalArt/GeometricArt/IMG_20260319_115044.jpg",
-          "alt": "Original artwork preview one"
-        },
-        {
-          "src": "assets/library/OriginalArt/WaterColorPencils/IMG_20251104_130432.jpg",
-          "alt": "Original artwork preview two"
-        },
-        {
-          "src": "assets/library/OriginalArt/GeometricArt/IMG_20260301_172240.jpg",
-          "alt": "Original artwork preview three"
-        }
-      ],
+      "heroArtwork": [],
       "panels": [],
-      "sections": [
-        {
-          "id": "doodle",
-          "title": "Doodle Art",
-          "note": "Hand-drawn stories full of texture, tenderness, and playful detail.",
-          "basePath": "assets/library/OriginalArt/Doodle",
-          "files": [
-            {
-              "path": "BlueSnap_003050_4-001.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20240112_162749-001.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20240112_162802_noMargin.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251029_165025.jpg",
-              "layout": "landscape"
-            },
-            {
-              "path": "IMG_20251117_152150.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251117_152237.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251117_154612.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "Sveta--007-1.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "WhatsApp Image 2025-07-021.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "WhatsApp Image 2025-07-022.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "WhatsApp Image 2025-07-024.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "Девушка_2_10.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "Ежик_1_20.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "Ежик_одуванчики_ч_10.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "Одуванчики_ч_10.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "Перышки_1_5.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "Перышки_ч_10-001.jpg",
-              "layout": "landscape"
-            },
-            {
-              "path": "Рыба_10.jpg",
-              "layout": "landscape"
-            },
-            {
-              "path": "Рыбки_10.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "Сова_20.jpg",
-              "layout": "landscape"
-            },
-            {
-              "path": "Сова_ч_10.jpg",
-              "layout": "standard"
-            }
-          ]
-        },
-        {
-          "id": "geometricart",
-          "title": "Geometric Art",
-          "note": "Rhythm, balance, and pattern explored through calm geometric compositions.",
-          "basePath": "assets/library/OriginalArt/GeometricArt",
-          "files": [
-            {
-              "path": "IMG_20260206_175200.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260206_175216.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260210_141627.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260210_160821.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260212_175055_BURST1.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260216_172224.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260224_112254.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260224_112332.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260301_172240.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260303_205042.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260303_205251.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260319_115044.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260319_115205.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260319_115219.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260319_115245.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260328_233209.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260328_233241.jpg",
-              "layout": "standard"
-            }
-          ]
-        },
-        {
-          "id": "watercolorpencils",
-          "title": "Watercolor Pencils",
-          "note": "Soft color studies built with delicate layers, gentle transitions, and light.",
-          "basePath": "assets/library/OriginalArt/WaterColorPencils",
-          "files": [
-            {
-              "path": "IMG_20251104_130432.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251105_165450.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251117_152356.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251122_162924.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251203_212050.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251209_164259.jpg",
-              "layout": "standard"
-            }
-          ]
-        },
-        {
-          "id": "watercolors-doodle",
-          "title": "Watercolors & Doodle",
-          "note": "Fluid washes and fine line work meeting in one expressive collection.",
-          "basePath": "assets/library/OriginalArt/WaterColors&Doodle",
-          "files": [
-            {
-              "path": "IMG_20250910_100159(1)-001.jpg",
-              "layout": "landscape"
-            },
-            {
-              "path": "IMG_20251015_151553.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251015_151609.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251027_174755.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251027_174811.jpg",
-              "layout": "landscape"
-            },
-            {
-              "path": "IMG_20251029_165954.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251117_152253.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251117_152420.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251122_163018.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20251209_192434.jpg",
-              "layout": "standard"
-            },
-            {
-              "path": "IMG_20260203_145259.jpg",
-              "layout": "standard"
-            }
-          ]
-        }
-      ]
+      "sections": []
     },
     "my-journey": {
       "file": "my-journey.html",
       "navLabel": "My Journey",
       "menuLabel": "My Journey",
-      "heroKicker": "A creative path from mathematics and technology to making art.",
+      "heroKicker": "Original collages, Gelli Plate prints and fine-liner graphics.",
       "heroTitle": "My Journey",
-      "summary": "After years of balancing logic and creativity, I returned to art through workshops. Today my focus is on creating original artwork and commissions, especially through Gelli Plate printing and collage.",
+      "summary": "I create original mixed-media collages with Gelli Plate prints, alongside detailed fine-liner graphics with touches of gold and color. Each artwork grows from an idea, a texture, or a moment of curiosity.",
       "folderLabel": "MyJourney",
       "panels": [
         {
-          "title": "Mathematics and Art from the Beginning",
-          "text": "My story began in two worlds at once: mathematics and art. As a child, I studied in a mathematics-focused program while also attending art school, where I completed painting studies. On one side were formulas and logic; on the other, color, composition, and drawing. I never wanted to choose just one. My professional life eventually took me into high-tech, programming, and data analysis, but I continued painting and experimenting with watercolor, oil, acrylic, batik, pastels, fineliners, Gelli Plate printing, and collage. Art remained a constant thread."
+          "title": "Finding My Artistic Voice",
+          "text": "I have always loved working with my hands, exploring patterns, colors and the unexpected. Over the years I tried many materials and techniques, but I have become especially drawn to the way a few carefully chosen fragments can tell a story. Today, creating art is where curiosity, freedom and a little surprise come together for me."
         },
         {
-          "title": "Original Art and Commissions",
-          "text": "Today I am concentrating on original artworks and commissioned pieces. Two techniques have become central to my practice: Gelli Plate printing and collage. Gelli Plate printing lets me explore layers, textures, unexpected marks, and the surprises of color; collage gives me a way to bring those printed fragments together into new compositions. I enjoy the balance between experimentation and intention, and the freedom to make each piece distinct."
+          "title": "Two Directions in My Work",
+          "text": "Two artistic directions have become central to my practice. The first brings together Gelli Plate printing and mixed-media collage: I build up layers, textures and unusual color combinations, then bring printed fragments into new compositions. The second is fine-liner graphics, often in black and gold, sometimes with touches of color. Though they look different, both let me explore detail, rhythm and unexpected connections."
         },
         {
           "title": "Sharing Art Through Workshops",
           "text": "As I returned more fully to art, teaching became an important part of my creative life. I led small-group workshops in Zentangle and my own combination of Neuro-Art and doodling, inviting people to slow down, experiment, and enjoy creating without pressure. Those classes gave me a wonderful opportunity to share what I had learned. Over time, though, I felt a growing desire to spend more of my creative energy on making my own work."
+        },
+        {
+          "title": "Exhibitions and Collectors",
+          "text": "My work has been presented in group exhibitions including All the World’s a Stage, Undeciphered Space, Women Shaping the Future, and Virtues. Original artworks have found collectors in Israel, the Czech Republic, and the United States."
+        },
+        {
+          "title": "A Personal Artwork, Made for You",
+          "text": "I love the idea of creating something that feels personal to the person who will live with it. If one of my existing artworks speaks to you, I can create a new version in a different size, up to A2. Because each piece is handmade, the new work will have its own small variations. I also welcome commissions inspired by your preferred colors, the atmosphere of your home, or a particular idea you have in mind. And if you have personal photographs that carry special memories, we can explore turning them into an original mixed-media collage — something meaningful, made especially for you. We can begin with a conversation, share ideas, and find a direction that feels right. I'd be happy to hear what you're imagining."
         }
       ],
       "sections": []
@@ -721,7 +464,7 @@ window.SITE_DATA = {
       "menuLabel": "Contact Me",
       "heroKicker": "A warm hello is always welcome here.",
       "heroTitle": "Contact Me",
-      "summary": "If you'd like to connect about workshops, design, or original art, you'll find my details here together with a simple place to leave your own.",
+      "summary": "I'd love to hear from you about an original artwork, a personal commission, or a creative workshop. You can reach me here.",
       "folderLabel": "ContactMe",
       "panels": [],
       "sections": []
@@ -730,13 +473,13 @@ window.SITE_DATA = {
       "file": "shop.html",
       "navLabel": "Collect Art",
       "menuLabel": "Collect Art",
-      "heroKicker": "Something new is taking shape.",
+      "heroKicker": "Original works on paper, created by hand.",
       "heroTitle": "Collect Art",
-      "summary": "A collection of original artworks to explore and collect is on its way. This page is under construction — please check back soon.",
+      "summary": "Explore contemporary mixed-media collages and black-and-gold fine-liner graphics. Select an artwork to view its full photograph, details and interior mockup. Online checkout is not available yet.",
       "panels": [],
       "sections": [],
-      "cardSummary": "Explore original artwork and one-of-a-kind pieces to bring color, character, and warmth into your space. Collect Art is coming soon.",
-      "cardMeta": "Coming soon"
+      "cardSummary": "Browse original mixed-media collages, monoprints and drawings on paper.",
+      "cardMeta": "Browse original works"
     }
   }
 };

@@ -132,26 +132,61 @@ const getLocalizedPage = (key = pageKey, lang = currentLanguage) => {
   if (key === "shop" && window.ARTWORKS_READY === true && Array.isArray(window.ARTWORKS)) {
     const grouped = new Map();
     window.ARTWORKS.filter((item) =>
-      item && item.display === true && typeof item.image === "string" && item.image.toLowerCase().endsWith(".webp")
+      item && item.display !== true && ["Collage", "A Touch Of Gold"].includes(item.category) && typeof item.image === "string" && item.image.toLowerCase().endsWith(".webp")
     ).forEach((item) => {
-      const category = item.category || "Other Art";
+      const category = item.category === "Collage" ? getStaticText("galleryShop.collageSection", "Mixed-Media Collages", lang) : getStaticText("galleryShop.goldSection", "Black & Gold Graphics", lang);
       if (!grouped.has(category)) grouped.set(category, []);
       grouped.get(category).push(item);
     });
-    page.sections = Array.from(grouped, ([category, files], index) => ({
+    page.sections = [getStaticText("galleryShop.collageSection", "Mixed-Media Collages", lang), getStaticText("galleryShop.goldSection", "Black & Gold Graphics", lang)].filter((category) => grouped.has(category)).map((category, index) => ({
       id: "category-" + (index + 1),
       title: category,
       note: "",
       basePath: "assets/artworks",
-      files: files.map((item) => ({
+      files: grouped.get(category).map((item) => ({
         id: item.id, path: item.image, title: item.title,
         size: item.size, priceUSD: item.priceUSD,
-        technique: item.technique, caption: item.caption, status: item.status
+        technique: item.technique, caption: item.caption, status: item.status,
+        detailImage: item.detailImage || "", mockupImage: item.mockupImage || ""
       }))
     }));
     page.summary = getStaticText("galleryShop.catalogSummary", "Explore original artwork available to collect.", lang);
     page.cardSummary = getStaticText("galleryShop.catalogCardSummary", "Original artwork and one-of-a-kind pieces.", lang);
     page.cardMeta = getStaticText("galleryShop.catalogMeta", "Browse artworks", lang);
+  }
+
+  // Build Paintings Archive from the same authoritative artwork catalog.
+  // Excel Display=x hides an artwork on both pages; empty displays it.
+  if (key === "original-art" && window.ARTWORKS_READY === true && Array.isArray(window.ARTWORKS)) {
+    const archiveStyles = ["Monochrome Magic", "Colorful Dreams", "Watercolor Fantasy", "Gelli Print"];
+    const grouped = new Map();
+    window.ARTWORKS.filter((item) =>
+      item && item.display !== true && archiveStyles.includes(item.category) &&
+      typeof item.image === "string" && item.image.toLowerCase().endsWith(".webp")
+    ).forEach((item) => {
+      if (!grouped.has(item.category)) grouped.set(item.category, []);
+      grouped.get(item.category).push(item);
+    });
+    const archiveCategoryLabels = {
+      "Monochrome Magic": getStaticText("archive.monochrome", "Monochrome Magic", lang),
+      "Colorful Dreams": getStaticText("archive.colorful", "Colorful Dreams", lang),
+      "Watercolor Fantasy": getStaticText("archive.watercolor", "Watercolor Fantasy", lang),
+      "Gelli Print": getStaticText("archive.gelli", "Gelli Prints", lang)
+    };
+    page.sections = archiveStyles.filter((style) => grouped.has(style)).map((style, index) => ({
+      id: "archive-" + (index + 1),
+      title: archiveCategoryLabels[style],
+      note: "",
+      basePath: "assets/artworks",
+      files: grouped.get(style).map((item) => ({
+        id: item.id, path: item.image, title: item.title,
+        size: item.size, priceUSD: item.priceUSD,
+        technique: item.technique, caption: item.caption, status: item.status,
+        detailImage: item.detailImage || "", mockupImage: item.mockupImage || ""
+      }))
+    }));
+    page.heroArtwork = [];
+    page.summary = getStaticText("archive.summary", "Earlier works in drawing, watercolor and fine-liner art, with original titles and artwork details.", lang);
   }
   return page;
 };
@@ -253,7 +288,11 @@ const updateDocumentMetadata = () => {
     return;
   }
 
-  document.title = `${page.menuLabel} | ${getStaticText("brandName", "Sveta Mendelev")}`;
+  document.title = pageKey === "my-journey"
+    ? getStaticText("artistSeoTitle", "About Sveta Mendelev | Visual Artist in Israel")
+    : pageKey === "shop"
+      ? getStaticText("shopSeoTitle", "Mixed-Media Collages & Black-and-Gold Graphics | Sveta Mendelev")
+      : `${page.menuLabel} | ${getStaticText("brandName", "Sveta Mendelev")}`;
   if (metaDescription) {
     metaDescription.setAttribute("content", page.summary);
   }
@@ -752,7 +791,8 @@ const applyHomeStaticTranslations = () => {
   const cta = document.querySelector("#home-cta");
   if (cta) {
     cta.textContent = getStaticText("home.ctaLabel", "Send a WhatsApp message");
-    cta.href = getWhatsAppUrl(getStaticText("home.ctaMessage", "Hello, I am interested in more details about your services."));
+    cta.href = getPageHref("shop.html");
+    cta.removeAttribute("target");
   }
 };
 
@@ -764,6 +804,15 @@ const applyDetailTemplateTranslations = () => {
 
   setText("#page-panels-kicker", panelCopy.eyebrow || "");
   setText("#page-panels-title", panelCopy.title || "");
+};
+
+const applyCommissionTranslations = () => {
+  if (pageKey === "my-journey") {
+    setText("#commission-cta", getStaticText("commission.cta", "Discuss a commission"));
+  }
+  if (pageKey === "contact-me") {
+    setText("#commission-contact-note", getStaticText("commission.contactNote", ""));
+  }
 };
 
 const applyContactStaticTranslations = () => {
@@ -876,18 +925,55 @@ const artworkInfo = (section, file) => {
     technique: record.technique || record.description || "",
     description: record.description || "",
     caption: typeof record.caption === "string" ? record.caption.trim() : "",
-    status: status === "sold" ? "sold" : "available"
+    status: ["available", "sold", "unavailable"].includes(status) ? status : "unavailable",
+    photos: [
+      { key: "full", src: section.basePath + "/" + path, label: galleryShopText("fullImage", "Full artwork") },
+      ...(record.detailImage ? [{ key: "detail", src: section.basePath + "/" + record.detailImage, label: galleryShopText("detailImage", "Close-up") }] : []),
+      ...(record.mockupImage ? [{ key: "mockup", src: section.basePath + "/" + record.mockupImage, label: galleryShopText("mockupImage", "In a room") }] : [])
+    ]
   };
 };
 const artworkStatusLabel = (status) =>
-  galleryShopText(status === "sold" ? "sold" : "available", status === "sold" ? "SOLD" : "Available");
+  galleryShopText(status === "sold" ? "sold" : status === "unavailable" ? "unavailable" : "available", status === "sold" ? "SOLD" : status === "unavailable" ? "Unavailable" : "Available");
 const renderGalleryShop = (root, section) => {
   const imagesOnly = pageKey === "master-classes";
+
   if (imagesOnly) root.classList.add("gallery-shop--images-only");
   const items = section.files.map((file) => artworkInfo(section, file));
   const rows = [];
   const list = document.createElement("div");
   list.className = "artwork-list";
+
+  const makePhotoGallery = (item, previewImage) => {
+    const container = document.createElement("div");
+    container.className = "artwork-photo-gallery";
+    container.setAttribute("aria-label", galleryShopText("galleryImages", "Artwork photographs"));
+    const gallery = container;
+    const choices = [];
+    item.photos.forEach((photo, photoIndex) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "artwork-photo-choice";
+      btn.setAttribute("aria-label", photo.label);
+      btn.setAttribute("aria-pressed", String(photoIndex === 0));
+      const thumb = document.createElement("img");
+      thumb.src = encodeURI(photo.src);
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      const label = document.createElement("span");
+      label.textContent = photo.label;
+      btn.append(thumb, label);
+      btn.addEventListener("click", () => {
+        previewImage.src = encodeURI(photo.src);
+        previewImage.alt = item.title + " — " + photo.label;
+        choices.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+      gallery.append(btn);
+      choices.push(btn);
+    });
+    return gallery;
+
+  };
 
   const makeDetails = (item) => {
     const details = document.createElement("div");
@@ -896,6 +982,7 @@ const renderGalleryShop = (root, section) => {
     const heading = document.createElement("h3");
     heading.textContent = item.title;
     details.append(heading);
+
 
     if (item.caption) {
       const caption = document.createElement("p");
@@ -920,11 +1007,17 @@ const renderGalleryShop = (root, section) => {
       details.append(block);
     }
 
+    // This is a delivery condition for every artwork, including archived pieces.
+    const framingNote = document.createElement("p");
+    framingNote.className = "artwork-framing-note";
+    framingNote.textContent = galleryShopText("unframed", "All artworks are delivered unframed.");
+    details.append(framingNote);
+
     const collect = document.createElement("button");
     collect.type = "button";
     collect.className = "artwork-collect";
     const updateCollect = () => {
-      const sold = item.status === "sold";
+      const sold = item.status !== "available";
       const added = window.SVETA_CART.getItems().some((entry) => entry.id === item.id);
       collect.textContent = sold
         ? galleryShopText("sold", "SOLD")
@@ -933,7 +1026,7 @@ const renderGalleryShop = (root, section) => {
     };
     updateCollect();
     collect.addEventListener("click", () => {
-      if (item.status !== "sold") {
+      if (item.status === "available") {
         window.SVETA_CART.addItem(item);
         updateCollect();
       }
@@ -943,7 +1036,8 @@ const renderGalleryShop = (root, section) => {
   };
 
   const selectArtwork = (index) => {
-    rows.forEach(({ row, button, detail }, i) => {
+    rows.forEach(({ row, button, detail, photoGallery }, i) => {
+      photoGallery.hidden = imagesOnly || items[i].photos.length < 2 || i !== index;
       const selected = i === index;
       row.classList.toggle("is-selected", selected);
       button.setAttribute("aria-expanded", String(selected));
@@ -988,8 +1082,10 @@ const renderGalleryShop = (root, section) => {
     const detail = document.createElement("div");
     detail.className = "artwork-row__detail";
     detail.hidden = true;
-    row.append(selectButton, detail);
-    rows.push({ row, button: selectButton, detail });
+    const photoGallery = makePhotoGallery(item, image);
+    photoGallery.hidden = true;
+    row.append(selectButton, photoGallery, detail);
+    rows.push({ row, button: selectButton, detail, previewImage: image, photoGallery });
     list.append(row);
   });
 
@@ -1001,7 +1097,7 @@ const renderGalleryShop = (root, section) => {
       : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
     if (!delta) return;
     const activeRow = event.target.closest(".artwork-row");
-    if (!activeRow || !list.contains(activeRow)) return;
+    if (!activeRow || !list.contains(activeRow) || event.target.closest(".artwork-photo-gallery")) return;
     const index = rows.findIndex(({ row }) => row === activeRow);
     if (index < 0) return;
     event.preventDefault();
@@ -1216,6 +1312,7 @@ const applyLanguage = () => {
   }
   if (pageKey === "cart") applyCartPage();
 
+  applyCommissionTranslations();
   syncInternalLanguageLinks();
 };
 

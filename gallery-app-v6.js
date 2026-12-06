@@ -139,12 +139,11 @@ const getLocalizedPage = (key = pageKey, lang = currentLanguage) => {
       grouped.get(category).push(item);
     });
     page.sections = [getStaticText("galleryShop.collageSection", "Mixed-Media Collages", lang), getStaticText("galleryShop.goldSection", "Black & Gold Graphics", lang)].filter((category) => grouped.has(category)).map((category, index) => ({
-      files: grouped.get(category),
       id: "category-" + (index + 1),
       title: category,
       note: "",
       basePath: "assets/artworks",
-      files: files.map((item) => ({
+      files: grouped.get(category).map((item) => ({
         id: item.id, path: item.image, title: item.title,
         size: item.size, priceUSD: item.priceUSD,
         technique: item.technique, caption: item.caption, status: item.status,

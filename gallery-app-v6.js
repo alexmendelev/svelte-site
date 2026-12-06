@@ -132,7 +132,7 @@ const getLocalizedPage = (key = pageKey, lang = currentLanguage) => {
   if (key === "shop" && window.ARTWORKS_READY === true && Array.isArray(window.ARTWORKS)) {
     const grouped = new Map();
     window.ARTWORKS.filter((item) =>
-      item && item.display === true && ["Collage", "A Touch Of Gold"].includes(item.category) && typeof item.image === "string" && item.image.toLowerCase().endsWith(".webp")
+      item && item.display !== true && ["Collage", "A Touch Of Gold"].includes(item.category) && typeof item.image === "string" && item.image.toLowerCase().endsWith(".webp")
     ).forEach((item) => {
       const category = item.category === "Collage" ? getStaticText("galleryShop.collageSection", "Mixed-Media Collages", lang) : getStaticText("galleryShop.goldSection", "Black & Gold Graphics", lang);
       if (!grouped.has(category)) grouped.set(category, []);

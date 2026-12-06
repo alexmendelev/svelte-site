@@ -257,7 +257,7 @@ const updateDocumentMetadata = () => {
   document.title = pageKey === "my-journey"
     ? getStaticText("artistSeoTitle", "About Sveta Mendelev | Visual Artist in Israel")
     : pageKey === "shop"
-      ? getStaticText("shopSeoTitle", "Original Art & Mixed-Media Collages | Sveta Mendelev")
+      ? getStaticText("shopSeoTitle", "Mixed-Media Collages & Black-and-Gold Graphics | Sveta Mendelev")
       : `${page.menuLabel} | ${getStaticText("brandName", "Sveta Mendelev")}`;
   if (metaDescription) {
     metaDescription.setAttribute("content", page.summary);

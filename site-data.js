@@ -697,7 +697,7 @@ window.SITE_DATA = {
       "menuLabel": "My Journey",
       "heroKicker": "Meet Sveta Mendelev — an Israel-based visual artist.",
       "heroTitle": "About the Artist — Sveta Mendelev",
-      "summary": "I am an Israel-based visual artist creating original mixed-media collages, monoprints and fine-liner drawings on paper. My practice combines printed textures, layered composition and expressive color. I also create commissioned artworks and have exhibited my work.",
+      "summary": "I am an Israel-based visual artist specializing in contemporary mixed-media collages and black-and-gold fine-liner graphics on paper. My practice connects texture, detail and rhythm.",
       "folderLabel": "MyJourney",
       "panels": [
         {
@@ -710,7 +710,11 @@ window.SITE_DATA = {
         },
         {
           "title": "Sharing Art Through Workshops",
-          "text": "As I returned more fully to art, teaching became an important part of my creative life. I led small-group workshops in Zentangle and my own combination of Neuro-Art and doodling, inviting people to slow down, experiment, and enjoy creating without pressure. Those classes gave me a wonderful opportunity to share what I had learned. Over time, though, I felt a growing desire to spend more of my creative energy on making my own work."
+          "text": "As I returned more fully to art, teaching became an important part of my creative life. I led small-group workshops in Zentangle and my own combination of Neuro-Art and doodling, inviting people to slow down, experiment, and enjoy creating without pressure. Those classes gave me a wonderful opportunity to share what I had learned. Over time, though, I felt a growing desire to spend more of my creative energy on making my own work.",
+        {
+          "title": "Exhibitions and Collectors",
+          "text": "My work has been presented in group exhibitions including All the World’s a Stage, Undeciphered Space, Women Shaping the Future, and Virtues. Original artworks have found collectors in Israel, the Czech Republic, and the United States."
+        }
         }
       ],
       "sections": []
@@ -732,7 +736,7 @@ window.SITE_DATA = {
       "menuLabel": "Collect Art",
       "heroKicker": "Original works on paper, created by hand.",
       "heroTitle": "Collect Art",
-      "summary": "Explore original collages, monoprints and drawings. Select a work to see its photographs, details and availability. Online checkout is not available yet.",
+      "summary": "Explore contemporary mixed-media collages and black-and-gold fine-liner graphics. Select an artwork to view its full photograph, details and interior mockup. Online checkout is not available yet.",
       "panels": [],
       "sections": [],
       "cardSummary": "Browse original mixed-media collages, monoprints and drawings on paper.",

@@ -1007,6 +1007,12 @@ const renderGalleryShop = (root, section) => {
       details.append(block);
     }
 
+    // This is a delivery condition for every artwork, including archived pieces.
+    const framingNote = document.createElement("p");
+    framingNote.className = "artwork-framing-note";
+    framingNote.textContent = galleryShopText("unframed", "All artworks are delivered unframed.");
+    details.append(framingNote);
+
     const collect = document.createElement("button");
     collect.type = "button";
     collect.className = "artwork-collect";

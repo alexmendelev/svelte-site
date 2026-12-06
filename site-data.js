@@ -710,11 +710,11 @@ window.SITE_DATA = {
         },
         {
           "title": "Sharing Art Through Workshops",
-          "text": "As I returned more fully to art, teaching became an important part of my creative life. I led small-group workshops in Zentangle and my own combination of Neuro-Art and doodling, inviting people to slow down, experiment, and enjoy creating without pressure. Those classes gave me a wonderful opportunity to share what I had learned. Over time, though, I felt a growing desire to spend more of my creative energy on making my own work.",
+          "text": "As I returned more fully to art, teaching became an important part of my creative life. I led small-group workshops in Zentangle and my own combination of Neuro-Art and doodling, inviting people to slow down, experiment, and enjoy creating without pressure. Those classes gave me a wonderful opportunity to share what I had learned. Over time, though, I felt a growing desire to spend more of my creative energy on making my own work."
+        },
         {
           "title": "Exhibitions and Collectors",
           "text": "My work has been presented in group exhibitions including All the World’s a Stage, Undeciphered Space, Women Shaping the Future, and Virtues. Original artworks have found collectors in Israel, the Czech Republic, and the United States."
-        }
         }
       ],
       "sections": []

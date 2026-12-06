@@ -154,6 +154,40 @@ const getLocalizedPage = (key = pageKey, lang = currentLanguage) => {
     page.cardSummary = getStaticText("galleryShop.catalogCardSummary", "Original artwork and one-of-a-kind pieces.", lang);
     page.cardMeta = getStaticText("galleryShop.catalogMeta", "Browse artworks", lang);
   }
+
+  // Build Paintings Archive from the same authoritative artwork catalog.
+  // Excel Display=x hides an artwork on both pages; empty displays it.
+  if (key === "original-art" && window.ARTWORKS_READY === true && Array.isArray(window.ARTWORKS)) {
+    const archiveStyles = ["Monochrome Magic", "Colorful Dreams", "Watercolor Fantasy", "Gelli Print"];
+    const grouped = new Map();
+    window.ARTWORKS.filter((item) =>
+      item && item.display !== true && archiveStyles.includes(item.category) &&
+      typeof item.image === "string" && item.image.toLowerCase().endsWith(".webp")
+    ).forEach((item) => {
+      if (!grouped.has(item.category)) grouped.set(item.category, []);
+      grouped.get(item.category).push(item);
+    });
+    const archiveCategoryLabels = {
+      "Monochrome Magic": getStaticText("archive.monochrome", "Monochrome Magic", lang),
+      "Colorful Dreams": getStaticText("archive.colorful", "Colorful Dreams", lang),
+      "Watercolor Fantasy": getStaticText("archive.watercolor", "Watercolor Fantasy", lang),
+      "Gelli Print": getStaticText("archive.gelli", "Gelli Prints", lang)
+    };
+    page.sections = archiveStyles.filter((style) => grouped.has(style)).map((style, index) => ({
+      id: "archive-" + (index + 1),
+      title: archiveCategoryLabels[style],
+      note: "",
+      basePath: "assets/artworks",
+      files: grouped.get(style).map((item) => ({
+        id: item.id, path: item.image, title: item.title,
+        size: item.size, priceUSD: item.priceUSD,
+        technique: item.technique, caption: item.caption, status: item.status,
+        detailImage: item.detailImage || "", mockupImage: item.mockupImage || ""
+      }))
+    }));
+    page.heroArtwork = [];
+    page.summary = getStaticText("archive.summary", "Earlier works in drawing, watercolor and fine-liner art, with original titles and artwork details.", lang);
+  }
   return page;
 };
 
@@ -894,6 +928,7 @@ const artworkStatusLabel = (status) =>
   galleryShopText(status === "sold" ? "sold" : status === "unavailable" ? "unavailable" : "available", status === "sold" ? "SOLD" : status === "unavailable" ? "Unavailable" : "Available");
 const renderGalleryShop = (root, section) => {
   const imagesOnly = pageKey === "master-classes";
+  const archiveOnly = pageKey === "original-art";
   if (imagesOnly) root.classList.add("gallery-shop--images-only");
   const items = section.files.map((file) => artworkInfo(section, file));
   const rows = [];
@@ -981,7 +1016,7 @@ const renderGalleryShop = (root, section) => {
         updateCollect();
       }
     });
-    details.append(collect);
+    if (!archiveOnly) details.append(collect);
     return details;
   };
 

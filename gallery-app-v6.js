@@ -987,7 +987,7 @@ const renderGalleryShop = (root, section) => {
 
   const selectArtwork = (index) => {
     rows.forEach(({ row, button, detail, photoGallery }, i) => {
-      photoGallery.hidden = i !== index;
+      photoGallery.hidden = imagesOnly || items[i].photos.length < 2 || i !== index;
       const selected = i === index;
       row.classList.toggle("is-selected", selected);
       button.setAttribute("aria-expanded", String(selected));

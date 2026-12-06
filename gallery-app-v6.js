@@ -928,7 +928,7 @@ const artworkStatusLabel = (status) =>
   galleryShopText(status === "sold" ? "sold" : status === "unavailable" ? "unavailable" : "available", status === "sold" ? "SOLD" : status === "unavailable" ? "Unavailable" : "Available");
 const renderGalleryShop = (root, section) => {
   const imagesOnly = pageKey === "master-classes";
-  const archiveOnly = pageKey === "original-art";
+
   if (imagesOnly) root.classList.add("gallery-shop--images-only");
   const items = section.files.map((file) => artworkInfo(section, file));
   const rows = [];
@@ -1016,7 +1016,7 @@ const renderGalleryShop = (root, section) => {
         updateCollect();
       }
     });
-    if (!archiveOnly) details.append(collect);
+    details.append(collect);
     return details;
   };
 
